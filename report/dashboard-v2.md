@@ -2,9 +2,9 @@
 
 **Nhóm Habibi** · K5 · L3 · Track 1 · Day26 · Bài làm nhóm, xem [TEAM.md](../TEAM.md).
 
-> **Trạng thái dữ liệu.** Mọi số trong dashboard là **số nhóm tự đo trên bản dùng thử** của dự án SC-19 (repo nhóm build `AI20K-Build-Phase-Cohort-5/P-001`, private). Đây **không phải số đo cùng BQL thật**: hệ thống chưa chạy với BQL, và tài liệu tri thức do nhóm tự soạn làm mẫu (giả định A7 trong `docs/prd.md`). Ô nào chưa có số thì ghi **Chưa đo**, kèm người đo, cách đo và ngày dự kiến. Không có ô nào dùng 0 để thay cho chỗ trống. Repo này để Public nên không chứa tên cư dân, mã cuộc trò chuyện hay log thô.
+> **Trạng thái dữ liệu.** Mọi số trong dashboard là **số nhóm tự đo trên bản dùng thử** của dự án SC-19. Đây **không phải số đo cùng BQL thật**: hệ thống chưa chạy với BQL, và tài liệu tri thức do nhóm tự soạn làm mẫu (giả định A7 trong `docs/prd.md`). Ô nào chưa có số thì ghi **Chưa đo**, kèm người đo, cách đo và ngày dự kiến. Không có ô nào dùng 0 để thay cho chỗ trống. Repo này để Public nên không chứa tên cư dân, mã cuộc trò chuyện hay log thô.
 
-**Nguồn bằng chứng dùng trong bài** (đều thuộc repo P-001, nhóm tự đo):
+**Nguồn bằng chứng dùng trong bài** (đều thuộc repo dự án SC-19 (private), nhóm tự đo):
 
 | Mã | Tệp nguồn | Nội dung dùng | Phạm vi / mẫu số | Hạn chế |
 |---|---|---|---|---|
@@ -355,18 +355,20 @@ Quyết định này là đề xuất có điều kiện, không phải kết qu
 
 ## 7. Phản biện chéo · lần theo dòng A2 → M3 → memo
 
-*Người phản biện: Đặng Việt Anh (vai QA). Nhóm có 2 người nên phần này đã được người phụ trách Khối B và memo xem lại.*
+Đặng Việt Anh (QA) đã đọc mục 7.
+
+**Nhận xét gợi ý khi rà A2.** Một phiếu được phản hồi đúng hạn có thể đạt M3 dù cư dân hỏi lại vẫn nhận câu “chưa có thông tin”. Với phiếu đã bổ sung tài liệu, cần kiểm kết quả chạy lại câu hỏi gốc ở M6 trước khi kết luận rằng lần hỏi sau đã được giải quyết.
 
 **Dòng được chọn:** A2 (knowledge_gap không được bàn giao), đến M3 (phiếu phản hồi đúng hạn 3 ngày làm việc), đến memo mục 3 (I2) và mục 4 (Gate 2: M3 ≥ 80%; Gate 3: M3 ≥ 90%).
 
 | Câu hỏi (docs/06) | Trả lời, kèm chỗ để mở ra kiểm |
 |---|---|
 | **1 · Vì sao đây là nguyên nhân chứ không chỉ là triệu chứng?** | Triệu chứng là thứ **thấy được**: W2 kết thúc bằng hướng dẫn gọi hotline và gap nằm im (mục 1.4). A2 là **cơ chế** sinh ra triệu chứng: không có người nhận, không có hạn, không có đường đưa câu trả lời về kho. Bằng chứng là 3 chủ đề gap trong đợt test chưa ai xử lý (E2), và bảng Mollick cho thấy bước "trả lời câu hỏi không có nguồn" không có ai giữ (mục 2.5). Phép thử: nếu A2 đúng thì sau I2, M3 và M6 tăng, còn M2 của các chủ đề đã đóng phải giảm. Nếu M3 đạt mà M2 không giảm thì A2 chưa đủ, phải xem lại giả thuyết lỗi truy xuất (mục 2.4) |
-| **2 · Không có quyền dùng dữ liệu hoặc AI trả sai thì ca đi đâu, ai duyệt?** | *Không có quyền đọc DB:* baseline M2 không đo được, nên áp dụng SỬA cách đo và kéo dài chặng 0–30. Pilot không chuyển chặng (mục 3.5, Gate 1). *BQL không cung cấp sổ đếm hotline:* M4 "không có ca", không qua Gate 1. *Agent trả sai:* đi theo H5, data owner xử lý trong 2 ngày làm việc; có nguy cơ gây hại thì gỡ tài liệu trong ngày; gây hại hoặc có khiếu nại thì DỪNG do Trưởng BQL quyết định (mục 3.3, mục 6). *Agent không có căn cứ:* chuyển sang W2, phiếu đến nhân viên hàng đợi; chỉ data owner được duyệt nội dung và được ghi quyết định "không bổ sung" |
+| **2 · Không có quyền dùng dữ liệu hoặc AI trả sai thì ca đi đâu, ai duyệt?** | *Không có quyền đọc DB:* baseline M2 không đo được, nên áp dụng SỬA cách đo và kéo dài chặng 0–30. Pilot không chuyển chặng (mục 3.5, Gate 1). *BQL không cung cấp sổ đếm hotline:* M4 ghi “Chưa đo” vì thiếu dữ liệu; chưa qua Gate 1. *Agent trả sai:* đi theo H5, data owner xử lý trong 2 ngày làm việc; có nguy cơ gây hại thì gỡ tài liệu trong ngày; gây hại hoặc có khiếu nại thì DỪNG do Trưởng BQL quyết định (mục 3.3, mục 6). *Agent không có căn cứ:* chuyển sang W2, phiếu đến nhân viên hàng đợi; chỉ data owner được duyệt nội dung và được ghi quyết định "không bổ sung" |
 | **3 · Ngưỡng nào làm đổi quyết định, đo trên mẫu nào, lúc nào?** | M3 đo trên **mọi phiếu có hạn phản hồi rơi vào kỳ**, kể cả phiếu mở kỳ trước. Kỳ 7 ngày, tổng hợp thứ Hai. Tại Gate, gộp các kỳ của chặng. Gate 2: M3 < 80% thì SỬA (Trưởng BQL phân lại người, đo lại 2 kỳ). Gate 3: M3 < 90% thì SỬA, chưa mở rộng. Sau Gate 2, nếu M3 < 80% trong 2 kỳ liên tiếp thì SỬA (Khối B, mục 6) |
 | **4 · Nhanh hơn nhưng phải làm lại nhiều hơn thì xử lý ra sao?** | M3 có thể đạt nhờ phản hồi vội, hoặc nhờ đóng phiếu bằng "không bổ sung". Hai lớp chặn: (a) **tỷ lệ mở lại** của M6 > 10% thì SỬA, và hạn đóng không được rút ngắn; (b) phiếu "không bổ sung" > 30% thì Trưởng BQL rà lý do. Thứ tự ưu tiên vẫn là chất lượng (M5, M1) trước workflow (M3, M6), rồi mới đến tốc độ (mục 6) |
 
-**Chỗ đứt mạch phát hiện khi phản biện, và cách đã sửa:**
+**Các điểm đã chỉnh trong bản nháp và vấn đề còn mở**
 1. Mục 6 nhắc "số phiếu mở lại" nhưng Khối B chưa định nghĩa. Đã sửa bằng cách thêm định nghĩa **phiếu mở lại** và **tỷ lệ mở lại**, kèm ngưỡng > 10%, vào M6.
 2. M3 tính "không bổ sung" là phản hồi nhưng chưa nói ai có quyền quyết định. Đã sửa: chỉ data owner được ghi quyết định đó; nhân viên hàng đợi chỉ đề xuất.
 3. **Còn mở, chưa sửa được trong lab:** M3 phụ thuộc vào việc Trưởng BQL cử được nhân viên hàng đợi. Nếu không cử được, I2 không chạy được và M3 không có lần đo đầu. Rủi ro này đã nằm trong điều kiện Gate 1 và việc số 3 của memo.

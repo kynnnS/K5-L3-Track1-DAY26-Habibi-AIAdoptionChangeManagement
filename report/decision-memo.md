@@ -74,7 +74,7 @@
 ---
 
 **Sử dụng AI trong bài.**
-- **Dùng vào việc gì:** nhóm dùng Claude Code (trợ lý AI) để đọc đề và rubric, soạn nháp dashboard và memo từ các số liệu do nhóm tự đọc trong repo P-001, rồi rà lại theo rubric.
+- **Dùng vào việc gì:** nhóm dùng Claude Code (trợ lý AI) để đọc đề và rubric, soạn nháp dashboard và memo từ các số liệu do nhóm tự đọc trong repo dự án SC-19 (private), rồi rà lại theo rubric.
 - **Giữ lại:** toàn bộ số liệu và nguồn (E1–E4) đúng như nhóm cung cấp. AI không thêm số mới; con số 16/151 được tính từ 151 − 135.
 - **Đã sửa:**
   - Câu về triệu chứng hotline, chuyển thành "hướng dẫn gọi, chưa đo hành vi gọi".
