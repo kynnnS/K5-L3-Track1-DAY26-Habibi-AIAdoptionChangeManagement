@@ -243,3 +243,79 @@ Hai vai data owner và nhân viên hàng đợi **hiện chưa có người**. C
 | **Ca chuẩn · hỏi quy định khu BBQ** (giờ, thủ tục, phí; *việc đặt chỗ là đặt tiện ích, ngoài phạm vi*) | Agent tìm thấy tài liệu nội quy BBQ **đã duyệt, còn hiệu lực**, trả lời có trích dẫn kèm ngày hiệu lực. Nếu cư dân muốn đặt chỗ, agent chỉ hướng dẫn thủ tục, không đặt hộ. Ca kết thúc ở W1 | Agent; data owner chịu trách nhiệm nội dung | Cần kiểm khi duyệt ở Gate 1 xem kho có tài liệu BBQ không và nội dung có đúng không. **Chưa xác minh** |
 | **Ca thiếu tài liệu · nuôi chó trong căn hộ** | Agent không có căn cứ, trả câu W2 mới + hotline (không bịa). H1 tạo phiếu, nhân viên hàng đợi trả lời ≤ 3 ngày làm việc. H2: data owner duyệt tài liệu ≤ 10 ngày làm việc. H3: nạp kho. Việt Anh chạy lại câu hỏi và agent trả lời có trích dẫn | Agent → nhân viên hàng đợi → data owner → Việt Anh | Quá hạn thì nhắc và báo Trưởng BQL. Nếu BQL quyết định không ban hành quy định, phiếu đóng với lý do, và agent trả "theo BQL, nội dung này cần liên hệ trực tiếp" (câu chữ do data owner duyệt) |
 | **Ca AI trả sai nghe hợp lý** (vd agent trích một tài liệu về phí có trích dẫn hợp lệ nhưng quy định đã đổi, hoặc trích đúng tài liệu mà diễn giải sai) | **Trước:** ngày hiệu lực và lịch rà soát. Khi BQL ra thông báo mới, data owner đánh dấu hết hiệu lực thì tài liệu bị gỡ khỏi kho. **Sau:** cư dân hoặc nhân viên BQL báo sai (H5), data owner sửa ≤ 2 ngày làm việc. QA mẫu M5 bắt được lỗi diễn giải (eval tham khảo: 16/151 câu chưa đạt "không bịa và đúng trọng tâm" trên tài liệu tự soạn, E1). Sai gây hại hoặc có khiếu nại thì **DỪNG** theo mục 6 | Data owner; nhân viên hotline hoặc hàng đợi (nhận báo); Trưởng BQL (quyết định DỪNG) | Thử ca này cho thấy cần **kênh báo sai** (H5) và **quy tắc gỡ tài liệu**. Cả hai đã được thêm vào 3.3 và 3.4 |
+
+---
+
+## 4. Khối A · Chẩn đoán và can thiệp
+
+| A# | Triệu chứng | Vùng | W# | Bằng chứng (nguồn) | Nguyên nhân gốc | Framework (lý do chọn) | Can thiệp | Owner | Dấu hiệu hoàn thành | M# |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **A1** | Ca thiếu tài liệu kết thúc ở hotline; không ai bổ sung tài liệu được. Câu trả lời W1 mới "đúng theo tài liệu tự soạn", chưa chắc đúng quy định hiện hành | Sẵn sàng (kéo theo Tin cậy) | W1, W3 | Tài liệu tự soạn làm mẫu (A7), chưa chạy với BQL thật (E4). Người giữ dữ liệu là nhóm. W3 chưa vận hành. Kho 26 tài liệu / 202 đoạn (E2). Đã loại "tìm tài liệu kém" nhờ đoạn đúng trong 5 đoạn đầu 95% (57 câu), MRR 0,87 (E1); đã loại "lỗi hệ thống" nhờ 2/281, 99,91% (E3) | Kho tri thức không có owner phía BQL, không duyệt, không ngày hiệu lực, không lịch cập nhật | **Readiness Check** (khung của khóa học). Lý do: câu hỏi cần trả lời là *đủ điều kiện pilot chưa*. Kết quả: tiêu chí 1 đạt, 2 và 3 sửa được, nên **pilot nhỏ**. Khung này đổi định nghĩa "đúng" thành "trích tài liệu đã duyệt và còn hiệu lực" (M1) và biến việc duyệt kho thành Gate 1 | **I1** · cử data owner; duyệt 26 tài liệu; gắn ngày hiệu lực và ngày rà soát; lịch rà soát tháng; chỉ nạp tài liệu đã duyệt (mục 3.1) | Trưởng BQL (cử người); data owner BQL (duyệt); Việt Anh (bộ lọc khi nạp kho) | 26/26 tài liệu có trạng thái và ngày hiệu lực; lịch rà soát được ghi; M1 = 100% ở Gate 1 | **M1, M5** |
+| **A2** | knowledge_gap được ghi nhưng không ai xử lý; cư dân phải gọi BQL như cũ | Workflow | W2 → W3 | 3 chủ đề gap trong đợt test (nuôi chó, bể bơi, sân thượng) chưa có người nhận (E2). 4/4 ca thiếu tài liệu kết thúc bằng hotline (E1). Số gap đã xử lý: **Chưa đo** (chưa có trường trạng thái) | Không có bàn giao knowledge_gap sang BQL: không người nhận, không hạn, không đường đưa câu trả lời về kho | **Mollick**. Lý do: câu hỏi cần trả lời là *bước nào người phải giữ*. Kết quả: bước "trả lời câu hỏi không có nguồn" đang không có ai giữ, nên phải gán **Just Me** cho nhân viên hàng đợi BQL; W3 thêm bước Just Me của data owner. Ranh giới: agent chỉ soạn từ tài liệu đã duyệt, BQL giữ quyền duyệt và quyền trả lời ca thiếu nguồn | **I2** · mỗi gap thành phiếu "câu hỏi" ở hàng đợi BQL (PRD US-11), có người nhận, phản hồi ≤ 3 ngày làm việc. Data owner duyệt tài liệu bổ sung ≤ 10 ngày làm việc, rồi nạp kho để agent trả lời được lần sau (H1–H3) | Nhân viên hàng đợi BQL (phản hồi); data owner BQL (duyệt); Việt Anh (dựng hàng đợi) | 3 chủ đề tồn đi hết vòng; phiếu mới có người nhận trong ngày; M3 ≥ 80% ở Gate 2 | **M2, M3, M4, M6** |
+
+Không dùng ADKAR vì chưa có bằng chứng phía người dùng. Lý do và điều kiện xem lại ở mục 2.4.
+
+---
+
+## 5. Khối B · Đo lường và quyết định
+
+**Quy ước chung.**
+- **Kỳ đo:** 7 ngày, tổng hợp vào thứ Hai hàng tuần, và tại mỗi Gate.
+- **Đơn vị và quy tắc đưa vào/loại ra:** theo mục 1.4.
+- **Baseline:** mọi baseline đo trên cùng định nghĩa ca trước khi bật I1/I2.
+- **Target:** là **mức đặt ra, không phải kết quả**.
+- **Mẫu số bằng 0:** ghi "không có ca", không ghi 0% hay 100%.
+- **Dữ liệu trong repo:** chỉ đưa số tổng hợp, không đưa log thô.
+
+| M# | Tên | Cấp · tầng | Công thức (tử / mẫu số) | Baseline | Target · chiều tốt | Ngưỡng hành động | Dữ liệu đo · tần suất | Owner | Hành động nếu xấu |
+|---|---|---|---|---|---|---|---|---|---|
+| **M1** | Tỷ lệ câu trả lời trích dẫn tài liệu **đã được BQL duyệt và còn hiệu lực** | **Sản phẩm** · Chất lượng/tin cậy | Số lượt W1 có **mọi** trích dẫn trỏ tới tài liệu có cờ "đã duyệt" và ngày hiệu lực còn hạn vào ngày hỏi / Số lượt W1 có trích dẫn trong kỳ | **Chưa đo, hiện chưa áp dụng được.** Theo E4, chưa tài liệu nào được BQL duyệt nên chưa có cờ để đếm. *Tham khảo, không phải baseline:* trích dẫn đúng nguồn 56/56 trên tài liệu tự soạn (E1). Người đo: Sơn, chạy lần đầu ngay khi có cờ duyệt (Gate 1) | **100%** từ Gate 1 · ↑ tốt | < 100% trong bất kỳ kỳ nào | `conversation_messages` (trích dẫn) đối chiếu bảng trạng thái tài liệu · hàng tuần | Data owner BQL; Sơn đo | Trong 1 ngày làm việc: gỡ tài liệu chưa duyệt hoặc hết hiệu lực khỏi kho, kiểm bộ lọc khi nạp; chủ đề đó đi theo W2 cho đến khi duyệt xong |
+| **M2** | Tỷ lệ lượt câu hỏi rơi vào "chưa có thông tin" | **Sản phẩm** · Chất lượng (độ phủ kho) | Số lượt câu hỏi hợp lệ được agent trả "chưa có thông tin" / Số lượt câu hỏi hợp lệ trong kỳ (loại lượt lỗi hệ thống khỏi cả tử và mẫu) | **Chưa đo.** Người đo: Sơn. Cách đo: lọc `conversation_messages` 2 kỳ 7 ngày liên tiếp theo quy tắc 1.4 và chạy `scripts/knowledge_gaps.py --days 7`. Ngày: dự kiến 2026-12-19 nếu nhóm có quyền đọc DB trước đó; nếu không, ghi lại ngày ở tuần 1 của chặng 0–30. Kèm **rà mẫu 20 lượt "chưa có"/tuần** (Việt Anh): thật sự thiếu tài liệu, hay có tài liệu mà agent không tìm thấy | Gate 3: **giảm ≥ 30% so với baseline** (tương đối) · ↓ tốt, **chỉ được tính là tốt khi M5 đạt** | Tăng > 20% so với baseline trong 2 kỳ liên tiếp; **hoặc** M2 giảm trong khi M5 < 90%; **hoặc** rà mẫu cho thấy > 25% là "có tài liệu nhưng không tìm thấy" | `conversation_messages`, `knowledge_gap` · hàng tuần | Sơn (đo); Việt Anh (rà mẫu) | Tăng: kiểm các chủ đề mới và đẩy phiếu H1. Giảm nhưng M5 xấu: coi là agent trả lời bừa, siết điều kiện "phải có căn cứ". Rà mẫu xấu: sửa phần tìm tài liệu trước khi bổ sung tài liệu |
+| **M3** | Tỷ lệ phiếu knowledge_gap được BQL phản hồi trong 3 ngày làm việc | **Workflow** · Hành vi (BQL làm theo luồng mới) | Số phiếu (theo chủ đề) mở trong kỳ có câu trả lời của nhân viên hàng đợi ≤ 3 ngày làm việc / Số phiếu mở trong kỳ đã qua đủ 3 ngày làm việc (phiếu chưa đến hạn chuyển sang kỳ sau) | **Chưa đo.** Trước can thiệp không có hàng đợi và không có trường trạng thái. Ghi nhận được 3 chủ đề chưa ai xử lý trong đợt test (E2), đây là quan sát chứ không phải tỷ lệ. Người đo: Sơn; ngày đo đầu tiên là tuần đầu sau khi bật hàng đợi (chặng 0–30); trước đó hỏi BQL đã xử lý gap nào chưa | Gate 2 **≥ 80%**; Gate 3 **≥ 90%** · ↑ tốt | < 80% ở Gate 2, hoặc 2 kỳ liên tiếp < 80% sau Gate 2 | Bảng phiếu hàng đợi (ngày mở, ngày phản hồi, người nhận) · hàng tuần | Nhân viên hàng đợi BQL; Trưởng BQL (khi trượt hạn) | Trưởng BQL phân lại hoặc thêm người trong 1 ngày làm việc; phiếu quá 5 ngày vào báo cáo tuần; giữ pilot, đo lại 2 tuần |
+| **M4** | Số cuộc gọi hotline nhánh 4 về nội quy/phí mỗi tuần | **Workflow** · Giá trị (công sức BQL, cư dân không phải gọi) | Đếm cuộc gọi vào nhánh 4 được nhân viên hotline gắn nhãn "nội quy/phí" trong kỳ 7 ngày (đơn vị: cuộc gọi; không ghi số điện thoại hay tên) | **Chưa đo.** Cần BQL cung cấp. Người đo: nhân viên hotline gắn nhãn, Sơn tổng hợp. Cách đo: sổ đếm theo chủ đề trong **2 tuần đầu chặng 0–30**, trước khi bật I2. Ngày bắt đầu: ngay sau buổi làm việc với Trưởng BQL | Gate 3: **giảm ≥ 20% so với baseline** · ↓ tốt | Không giảm ở Gate 3; hoặc tăng > 20% trong 2 kỳ liên tiếp | Sổ đếm hotline có nhãn · hàng tuần | Trưởng BQL (dữ liệu); Sơn (tổng hợp) | Không giảm trong khi M3 và M5 đạt: **giữ pilot, không mở rộng**, tìm nguyên nhân phía cư dân (cư dân có biết hay có tin chatbot không; lúc này mới xét ADKAR). Hạn chế: kỳ thu phí và thông báo mới làm số cuộc gọi dao động, nên phải ghi chú sự kiện theo tuần |
+| **M5** | Tỷ lệ câu trả lời đạt QA mẫu "đúng quy định hiện hành và đúng trọng tâm" | **Sản phẩm** · Chất lượng/tin cậy | Số câu trả lời W1 trong mẫu được data owner chấm đạt / Số câu trả lời W1 trong mẫu (ngẫu nhiên 30 lượt mỗi tuần; lấy hết nếu cả tuần ít hơn 30) | **Chưa đo.** *Tham khảo, không phải baseline:* LLM chấm "không bịa và đúng trọng tâm" 135/151 (89%) trên bộ mẫu tự soạn (E1). Người đo: data owner chấm, Việt Anh lấy mẫu; lần đầu ở tuần đầu chặng 31–60 | **≥ 95%** · ↑ tốt | < 90% trong 1 kỳ thì SỬA; **bất kỳ câu sai gây hại hoặc có khiếu nại thì DỪNG** (mục 6) | Bảng QA tuần (mã lượt nội bộ, không đưa vào repo) · hàng tuần | Data owner BQL; Việt Anh | Gỡ tài liệu hoặc chủ đề bị chấm sai khỏi kho, chủ đề đó đi theo W2; sửa tài liệu và QA lại 30 câu của chủ đề trước khi nạp lại |
+| **M6** | Tỷ lệ phiếu được đóng bằng tài liệu đã duyệt và nạp kho trong 10 ngày làm việc | **Workflow** · Hành vi / vòng khép kín W2 → W3 | Số phiếu mở trong kỳ đã có tài liệu duyệt, đã nạp kho, và **agent trả lời đúng câu hỏi gốc khi chạy lại** trong ≤ 10 ngày làm việc / Số phiếu mở trong kỳ đã qua đủ 10 ngày làm việc (phiếu BQL quyết định không bổ sung được đếm riêng, kèm lý do) | **Chưa đo.** Trước can thiệp W3 chưa vận hành và 3 chủ đề tồn chưa được bổ sung (E2). Người đo: Sơn; lần đầu ở Gate 2 | Gate 3 **≥ 80%** · ↑ tốt | < 80% ở Gate 3; hoặc có phiếu tồn quá 20 ngày làm việc | Bảng phiếu + bảng trạng thái tài liệu + ca chạy lại · hàng tuần | Data owner BQL | Đưa phiếu tồn vào lịch rà soát tháng; Trưởng BQL chỉ định người duyệt thay; giữ pilot cho đến khi đạt |
+
+**Tham chiếu tầng Sử dụng và kỹ thuật (không dùng để quyết định Tiếp tục hay Mở rộng).** Các số dưới đây chỉ cho biết agent hoạt động và có người tiếp cận; không chứng minh adoption.
+- **U1 · lượt chat:** 281 lượt trong 7 ngày (E3).
+- **U2 · độ trễ 1 lượt chat:** p50 4,4 giây, p95 10,5 giây, đo trên 257 lượt (E3).
+- **U3 · lỗi:** 2/281 (0,7%) "tạm chưa phục vụ"; 99,91% request không lỗi 5xx (E3).
+
+U3 là chỉ báo kỹ thuật cho H4: nếu tăng, nhóm dự án kiểm lỗi trong ngày.
+
+Số quay lại của cư dân **Chưa đo**. Chưa đưa vào Khối B; sẽ cân nhắc sau Gate 3 nếu M4 không giảm.
+
+**Phủ năm tầng:**
+- Sử dụng: U1.
+- Hành vi: M3, M6.
+- Năng suất / công sức: M4.
+- Chất lượng / tin cậy: M1, M5, M2.
+- Giá trị: M2, M4.
+
+---
+
+## 6. Luật quyết định
+
+Kỳ đo hàng tuần cho các dòng có ngưỡng theo kỳ. Sự cố được xử lý ngay khi phát sinh. Quyết định chuyển chặng chỉ chốt tại Gate 1/2/3. Các luật áp dụng **theo thứ tự**: gặp luật trên thì không xét luật dưới.
+
+| Thứ tự | Quyết định | Kích hoạt | Kỳ / thời điểm | Hành động | Người thực hiện | Kiểm lại |
+|---|---|---|---|---|---|---|
+| 1 | **DỪNG** | **S1:** câu trả lời sai quy định gây hại cho cư dân hoặc có khiếu nại chính thức. **S2:** lộ dữ liệu cá nhân cư dân (trong phiếu, log hoặc repo). Hoặc không cử được data owner ở Gate 1 | Ngay khi phát sinh | S1: tắt chế độ trả lời nội dung của chủ đề đó, hoặc của toàn bộ nếu lỗi nằm ở hệ thống; agent chỉ trả hotline + form `/requests/new`. S2: dừng toàn bộ, thu hồi dữ liệu, báo người có trách nhiệm. Không có data owner: agent chỉ chuyển hotline. Dừng không có nghĩa là bỏ: nhân viên hotline tiếp tục nhận ca | Trưởng BQL quyết định; Việt Anh tắt trong ngày | Chỉ bật lại khi nguyên nhân đã sửa, data owner duyệt lại, QA 30 câu của chủ đề đạt M5 ≥ 95%, và Trưởng BQL đồng ý |
+| 2 | **SỬA** | Bất kỳ M# nào chạm ngưỡng ở Khối B; **hoặc chưa có baseline** M2/M4 tại Gate; **hoặc** chỉ số trái chiều như quy định ở dưới | Hàng tuần; tại Gate | Làm theo cột "Hành động nếu xấu". Không chuyển chặng. Đo lại 2 kỳ | Owner của từng M# | Đo lại sau 2 kỳ; quá 2 lần SỬA cho cùng một M# thì Trưởng BQL xét DỪNG chủ đề hoặc thu hẹp phạm vi |
+| 3 | **TIẾP TỤC pilot** | Đạt mọi điều kiện của Gate đang xét (mục 3.5) và không có S1/S2 | Tại Gate 1, 2 | Chuyển chặng kế tiếp, **vẫn trong phạm vi Ocean Park 1 và chức năng hỏi đáp** | Trưởng BQL; Sơn trình số | Gate tiếp theo |
+| 4 | **MỞ RỘNG** | **Chỉ sau Gate 3**: M1 = 100%, M5 ≥ 95%, M3 ≥ 90%, M6 ≥ 80%, M2 và M4 giảm so với baseline, có người vận hành phía BQL | Gate 3 | Trưởng BQL quyết định phạm vi mở thêm và lập lại Readiness Check cho phạm vi đó | Trưởng BQL | Gate 1 của phạm vi mới |
+
+**Ưu tiên khi chỉ số trái chiều:** rủi ro (S1, S2) > chất lượng (M5, M1) > vòng workflow (M3, M6) > giá trị (M2, M4) > sử dụng và tốc độ (U1–U3).
+- **M2 giảm nhưng M5 xấu:** không ghi nhận là tiến bộ, chọn **SỬA**. Có thể agent đang trả lời thay vì chuyển W2.
+- **Nhanh hơn nhưng phải làm lại nhiều hơn:** ví dụ U2 giảm hoặc phiếu đóng nhanh hơn, nhưng số câu bị chấm sai (M5) hoặc số phiếu mở lại tăng. Quyết định theo M5 và M6, không theo tốc độ.
+- **Lượt chat (U1) tăng nhưng M3 thấp:** không phải adoption, chọn **SỬA** ở phía BQL.
+
+### Quyết định hiện tại (2026-12-12) · **SỬA, đề xuất có điều kiện**
+
+Quyết định này là đề xuất có điều kiện, không phải kết quả đo, vì hệ thống chưa chạy với BQL thật.
+- **Hiện trạng số liệu:** M1 chưa áp dụng được (chưa tài liệu nào được duyệt); M2–M6 đều Chưa đo.
+- **Tiêu chí còn thiếu:** Readiness Check chỉ đạt tiêu chí 1.
+- **Không DỪNG**, vì chưa có S1/S2 và agent không bịa ở ca thiếu tài liệu (4/4, E1).
+- **Chưa TIẾP TỤC**, vì nền (A1) và bàn giao (A2) chưa có.
+- **Hành động:** sửa nền bằng I1 và I2, đồng thời đo baseline trong chặng 0–30. Chỉ chuyển sang TIẾP TỤC pilot khi qua Gate 1.
+- **Kiểm soát tạm trong lúc chờ Gate 1:** câu trả lời W1 ghi rõ "theo tài liệu tham khảo, chưa được BQL xác nhận; cần chắc chắn vui lòng gọi 1900 232389 (nhánh 4)". Owner: Việt Anh.
