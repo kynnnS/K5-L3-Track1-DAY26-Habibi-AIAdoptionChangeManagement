@@ -68,7 +68,7 @@
 |---|---|---|---|---|---|
 | 1 | Việt Anh | Thêm kiểm soát tạm cho W1: câu trả lời ghi "theo tài liệu tham khảo, chưa được BQL xác nhận" + hotline | 2026-12-19 | Chạy lại 8 ca test thủ công; cả 8 phải hiện câu ghi chú | Có ca không hiện câu ghi chú thì sửa trước khi làm việc tiếp |
 | 2 | Sơn | Đo baseline M2 (2 kỳ 7 ngày gần nhất, đo hồi cứu) bằng `conversation_messages` và `scripts/knowledge_gaps.py --days 7`. Việt Anh rà mẫu truy xuất 20 lượt mỗi kỳ | 2026-12-19, nếu có quyền đọc DB; nếu không, ghi lại ngày ở tuần 1 | Số tổng hợp ghi vào Khối B (không log thô) | Rà mẫu > 25% "kho có tài liệu nhưng không tìm thấy" thì sửa truy xuất trước. Baseline bằng 0 thật thì xem lại phạm vi triệu chứng |
-| 3 | Sơn (nhóm trưởng) | Xin buổi làm việc với Trưởng BQL: trình memo, đề nghị cử data owner và nhân viên hàng đợi, bắt đầu sổ đếm M4 | Trong 30 ngày đầu (Gate 1) | Biên bản ngắn ghi tên vai được cử (không đưa vào repo nếu có tên cá nhân) | Không cử được data owner thì **DỪNG** trả lời nội dung; agent chỉ báo hotline + form |
+| 3 | Sơn (nhóm trưởng) | Xin buổi làm việc với Trưởng BQL: trình memo, đề nghị cử data owner và nhân viên hàng đợi, bắt đầu sổ đếm M4 | Gửi đề nghị trước 2026-12-26; buổi làm việc diễn ra trong chặng 0–30 (Gate 1) | Biên bản ngắn ghi tên vai được cử (không đưa vào repo nếu có tên cá nhân) | Không cử được data owner thì **DỪNG** trả lời nội dung; agent chỉ báo hotline + form |
 | 4 | Data owner BQL (sau khi được cử) và Việt Anh | Duyệt 26 tài liệu, bật cờ duyệt và bộ lọc, dựng hàng đợi (US-11) | Gate 1 (ngày 30) | M1 ở lần đo đầu; danh sách trạng thái của 26 tài liệu | M1 < 100% thì gỡ tài liệu lỗi trong 1 ngày làm việc |
 
 ---
